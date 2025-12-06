@@ -1,12 +1,11 @@
 #!/bin/bash
 
-# 1. Pedimos los colores al usuario
-read -p "Introduce el color de fondo (en inglés, ej: red): " fondo
-read -p "Introduce el color del texto (en inglés, ej: white): " texto
-read -p "Introduce el texto del título: " titulo
+# 1. Leemos la configuración del fichero config.txt
+# Esto busca las variables en el archivo y las carga
+source config.txt
 
-# 2. Generamos el fichero index.html
-echo "Generando web..."
+# 2. Generamos el index.html incluyendo la imagen
+echo "Leyendo configuración de fichero y generando web..."
 
 cat > index.html <<EOF
 <!DOCTYPE html>
@@ -14,16 +13,20 @@ cat > index.html <<EOF
 <head>
 <style>
 body {
-  background-color: $fondo;
-  color: $texto;
+  background-color: $FONDO;
+  color: $TEXTO;
+}
+img {
+  width: 300px;
 }
 </style>
 </head>
 <body>
-<h1>$titulo</h1>
-<p>Esta es la versión 1.0 de la práctica.</p>
+<h1>$TITULO</h1>
+<p>Esta es la versión 2.0 con lectura de fichero e imagen.</p>
+<img src="foto.jpg" alt="Mi foto">
 </body>
 </html>
 EOF
 
-echo "Web generada en index.html"
+echo "Web regenerada correctamente."

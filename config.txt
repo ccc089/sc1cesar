@@ -1,0 +1,3 @@
+FONDO=green
+TEXTO=yellow
+TITULO=Web desde Fichero con Foto
